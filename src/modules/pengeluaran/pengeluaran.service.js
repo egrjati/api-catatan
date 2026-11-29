@@ -8,17 +8,19 @@ function rapikanTanggal(catatan) {
   };
 }
 
-// export => "agar bisa di import controller"
-// ambilsemua catatan dari DB
-export async function ambilSemua() {
-  // .pengeluaran berasal dari model Pengeluaran di schema.prisma | .findMany() === SELECT * FROM pengeluaran
+// where = saringan (kayak WHERE di SQL)
+// ?kategoriId=abc → WHERE kategoriId = 'abc' (cuma kategori itu)
+// tanpa query     → kategoriId undefined → Prisma abaikan → semua data
+export async function ambilSemua(kategoriId) {
+  // findMany() === SELECT * FROM pengeluaran
   const semuaCatatan = await prisma.pengeluaran.findMany({
-    // mau diurutkan bagaimana
+    where: { kategoriId },
+    // diurutkan desc/asc
     orderBy: [{ tanggal: "desc" }, { createdAt: "desc" }],
-    // sertakan data kategori (nama, warna) untuk ditampilkan di frontend
+    // include data kategori (nama, warna)
     include: { kategori: true },
   });
-  // maping, menjalankan rapikanTanggal untuk setiap catatan
+  // rapikanTanggal untuk setiap catatan
   return semuaCatatan.map((catatan) => {
     return rapikanTanggal(catatan);
   });
@@ -33,7 +35,7 @@ export async function tambahData(data) {
       tanggal: new Date(data.tanggal),
       kategoriId: data.kategoriId,
     },
-    // sertakan data kategori (nama, warna) untuk ditampilkan di frontend
+    // sertakan data kategori (nama, warna)
     include: { kategori: true },
   });
   return rapikanTanggal(catatanBaru);
