@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/pengeluaran"
+  url: "{{baseUrl}}/api/pengeluaran?kategoriId=4ef8688a-79ba-4e81-a7f0-e9451136977a"
+  params:
+    - name: kategoriId
+      value: 4ef8688a-79ba-4e81-a7f0-e9451136977a
+      type: query
   auth: inherit
 
 settings:
