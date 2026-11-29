@@ -2,7 +2,8 @@
 import * as service from "./pengeluaran.service.js";
 
 export async function ambilSemua(req, res) {
-  const semuaCatatan = await service.ambilSemua();
+  const { kategoriId } = req.query;
+  const semuaCatatan = await service.ambilSemua(kategoriId);
   res.status(200).json(semuaCatatan);
 }
 
